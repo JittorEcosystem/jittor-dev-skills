@@ -7,8 +7,8 @@ description: 使用生成的 CANN 桩检查 ACL C++ 语法和 launcher ABI；用
 
 ## 使用
 
-[scripts/make_cann_stub.py](https://github.com/Jittor/jittor/blob/2.0-refactor/tools/build/acl/make_cann_stub.py) 从当前 ACL 源码生成最小桩，
-[scripts/syntax_check.py](https://github.com/Jittor/jittor/blob/2.0-refactor/tools/build/acl/syntax_check.py) 编译真实翻译单元并可检查 launcher ABI。
+[make_cann_stub.py](https://github.com/Jittor/jittor/blob/2.0-refactor/tools/build/acl/make_cann_stub.py) 从当前 ACL 源码生成最小桩，
+[syntax_check.py](https://github.com/Jittor/jittor/blob/2.0-refactor/tools/build/acl/syntax_check.py) 编译真实翻译单元并可检查 launcher ABI。
 从当前解释器取得 `jittor.compiler.cache_path` 和 Python include，不能选缓存中的“最新目录”。
 
 ```bash

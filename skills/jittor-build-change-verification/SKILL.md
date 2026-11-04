@@ -33,7 +33,7 @@ CUDA 同样可以用独立源码目录验证，不要求覆盖当前工作树。
 
 ## 导入成本诊断
 
-[scripts/measure_import_cost.py](https://github.com/Jittor/jittor/blob/2.0-refactor/tools/build/measure_import_cost.py) 在子进程拆分导入开销，
+[measure_import_cost.py](https://github.com/Jittor/jittor/blob/2.0-refactor/tools/build/measure_import_cost.py) 在子进程拆分导入开销，
 先设置 `EXPECT_JITTOR_SRC="$PWD/python"` 与同源 `PYTHONPATH`，
 用 `--json <外部路径>` 保存数据。它是计时工具，不替代构建正确性或设备验收。
 重新调用生成器的部分是热态工作量，不代表首次生成。冷热状态、工具链、能力和实际导入路径一致时再比较；首次编译与稳态导入分开报告。

@@ -59,4 +59,4 @@ description: 将下游问题分流到 Jittor 核心、通用 Torch 兼容层或 
 
 任务、核心/compat 缺陷、待设备验证与运行证据都记录在 GitHub issue/PR。
 旧问题的固定来源见根 [AGENTS.md](https://github.com/Jittor/jittor/blob/2.0-refactor/AGENTS.md)，清理文档不改变未解决状态。
-不在 `agent/` 维护第二份支持矩阵或运行历史。
+不在技能仓库维护第二份支持矩阵或运行历史。

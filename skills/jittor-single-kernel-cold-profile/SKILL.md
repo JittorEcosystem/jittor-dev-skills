@@ -7,7 +7,7 @@ description: 诊断单个 kernel 的编译、加载与初始化开销，区分�
 
 ## 工具与限制
 
-[scripts/profile_single_kernel.py](https://github.com/Jittor/jittor/blob/2.0-refactor/benchmarks/profiling/profile_single_kernel.py) 可拆分固定 C++ 模板的
+[profile_single_kernel.py](https://github.com/Jittor/jittor/blob/2.0-refactor/benchmarks/profiling/profile_single_kernel.py) 可拆分固定 C++ 模板的
 写入、编译、加载和调用耗时，支持 `--compiler`、`--json`、`--work-dir`；先查看 `--help`。
 结果字段为 `phases_seconds`。工作目录和 JSON 写入 lab。
 

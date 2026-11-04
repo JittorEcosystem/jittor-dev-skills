@@ -6,6 +6,8 @@ Jittor 与 JittorEcosystem 的可复用开发、调试和验证技能。
 ## 使用方式
 
 ```bash
+export JITTOR_LAB_ROOT="${JITTOR_LAB_ROOT:-$(cd .. && pwd)/jittor-lab}"
+mkdir -p "$JITTOR_LAB_ROOT"
 git clone git@github.com:JittorEcosystem/jittor-dev-skills.git "$JITTOR_LAB_ROOT/jittor-dev-skills"
 ```
 
