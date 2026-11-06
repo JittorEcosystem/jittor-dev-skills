@@ -117,7 +117,8 @@ python tools/support_matrix.py --update
   setup/teardown 成功、无 skip/xfail/收集错误、fallback 计数未变化、节点记录了真实设备驻留。
   `--hardware` 必须与执行记录采集到的字段完全一致。
 - `support/tasks.json` 的键顺序是人工优先级，新增任务要显式放到正确位置；不要按名称或
-  状态排序，也不要把单测排到示例后面。
+  状态排序，也不要把单测排到示例后面。新增任务要写中英文名称并保持稳定锚点，验证页的
+  链接不能因排序或改名失效。
 - 只改 `scope.json`/`results.json`/`tasks.json` 后重新生成页面；不要手改生成的
   `docs/support.md` 或 `docs/validation.md`。中英文页面必须同时生成并保持一致。
 - 状态语义：
@@ -255,6 +256,27 @@ PR 描述本身是验收记录。不要把长日志、模型权重或缓存贴�
   公开文档和可复用工具。
 - 并行任务使用独立 worktree、`JITTOR_HOME` 和端口；结束前清理自己的进程和临时目录，
   不干扰其他任务。
+
+## 一次典型改动
+
+### 只改下游适配层
+
+1. 从 `origin/main` 切 `task/<slug>`，复现并确认问题在 adapter，不在核心或 compat。
+2. 修改 adapter，补归属/回滚负向测试；跑 host 测试和该场景的官方 L1。
+3. 需要数值、设备或性能结论时补 L2 与真实设备证据，用 `support_matrix.py` 导入。
+4. 运行 `--update` 生成双语支持/验证页，检查 diff 只包含预期页面和证据文件。
+5. 提交，push 到 `origin`，开 PR 到 `main`；CI 通过且证据齐全后 squash merge。
+6. 删除任务分支。pin 没有变化时不需要 re-pin；若改了 pin，按下一节处理。
+
+### 框架修复 + 下游 re-pin
+
+1. 在主仓 fork 建 `task/<slug>`，最小复现后修核心或 `compat/`，补回归测试。
+2. 跑定向测试与 `core`/`smoke` 层，必要时跑目标设备门禁；记录命令和结果。
+3. push 到 fork，开 PR 到 fork 集成分支；合并后得到框架提交 F。
+4. 在下游仓库把 `compatibility.json` 的 `framework_source.repository` 与 `commit`
+   （以及 `compat_commit`）更新到 F，重跑受影响证据。
+5. `support_matrix.py --update` 重新生成页面，开下游 PR；合并后记录下游基线。
+6. 集成分支到上游的 PR 保持 open，由维护者合并；不要自行合并主仓 PR。
 
 ## 完成定义
 
