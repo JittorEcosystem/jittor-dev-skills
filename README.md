@@ -64,5 +64,9 @@ git clone git@github.com:JittorEcosystem/jittor-dev-skills.git "$JITTOR_LAB_ROOT
 - [cuda-reduction-strategy-comparison](skills/cuda-reduction-strategy-comparison/SKILL.md)：同一实际 kernel 的归约正确性与性能。
 - [cuda-backend-choice-proof](skills/cuda-backend-choice-proof/SKILL.md)：CUDA 库算法、精度与缓存键的命中证据。
 
+## 生态库改动与提交
+
+- [ecosystem-repo-change-workflow](skills/ecosystem-repo-change-workflow/SKILL.md)：下游仓库从改动、证据到 PR、合并与 re-pin 的完整流程，含 PR 描述模板。
+
 下游库的固定版本、adapter、官方测试、教程、基准和功能/芯片支持表由
 [JittorEcosystem](https://github.com/JittorEcosystem) 对应仓库维护。
