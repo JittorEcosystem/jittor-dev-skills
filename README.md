@@ -11,9 +11,9 @@ mkdir -p "$JITTOR_LAB_ROOT"
 git clone git@github.com:JittorEcosystem/jittor-dev-skills.git "$JITTOR_LAB_ROOT/jittor-dev-skills"
 ```
 
-先阅读目标项目的 `AGENTS.md`，再按下列目录选择技能。技能中的相对命令均从
-**目标 Jittor checkout 根目录**执行，不从本技能仓库执行。工具随 Jittor 源码维护在
-`tools/` 和 `benchmarks/`，技能链接到唯一实现，不复制一套运行时或测试依赖。
+先阅读目标项目的 `AGENTS.md`，再按下列目录选择技能。技能中的相对命令从
+**相应的 Jittor 主仓或下游仓库根目录**执行。工具随各项目源码维护，技能链接到
+对应实现。
 
 这些技能面向 Jittor `2.0-refactor`。迁移来源为提交
 `151a1a7b4457757e5c078f636cb0d5630f39c7c3` 的 `agent/`；后续修改通过 Git 历史追踪。
@@ -64,8 +64,9 @@ git clone git@github.com:JittorEcosystem/jittor-dev-skills.git "$JITTOR_LAB_ROOT
 - [cuda-reduction-strategy-comparison](skills/cuda-reduction-strategy-comparison/SKILL.md)：同一实际 kernel 的归约正确性与性能。
 - [cuda-backend-choice-proof](skills/cuda-backend-choice-proof/SKILL.md)：CUDA 库算法、精度与缓存键的命中证据。
 
-## 生态库改动与提交
+## 生态库建仓与维护
 
+- [downstream-repo-bootstrap](skills/downstream-repo-bootstrap/SKILL.md)：新建下游仓库的命名、目录、版本锁、官方测试、功能与芯片支持表和首版验收。
 - [ecosystem-repo-change-workflow](skills/ecosystem-repo-change-workflow/SKILL.md)：下游仓库从改动、证据到 PR、合并与 re-pin 的完整流程，含 PR 描述模板。
 
 下游库的固定版本、adapter、官方测试、教程、基准和功能/芯片支持表由
