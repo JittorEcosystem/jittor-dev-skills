@@ -6,7 +6,7 @@ description: 选择核心算子、梯度管理与设备前端的性能诊断入�
 # 核心与 compat 性能诊断
 
 可执行工具与环境命令维护在 [benchmarks/profiling](https://github.com/Jittor/jittor/blob/2.0-refactor/benchmarks/profiling/README.md)，
-不在 agent 下复制另一套脚本或结果。真实模型的通用对照见
+不在技能仓复制另一套脚本或结果。真实模型的通用对照见
 [benchmarks/torch_compat](https://github.com/Jittor/jittor/blob/2.0-refactor/benchmarks/torch_compat/README.md)；下游库的版本、模型
 支持和官方用例由 [JittorEcosystem](https://github.com/JittorEcosystem) 各仓库维护。
 
@@ -89,10 +89,5 @@ CPU 私有输入 placement、kept fused 内部条件的重算、native pin 图�
 若早期时延持续上升，增加完整前向预热后重测，不挑较快前几个样本。比较器保存原始
 顺序的全部输出；效果一致性和有真值的数据集质量分别报告。
 
-当前处置与新验证写入 [PR #18043](https://github.com/Jittor/jittor/pull/18043)。
-此前的[问题记录](https://github.com/Jittor/jittor/blob/3cf654e15aea6de02e5c9b0b4064e286ea19b24c/agent/manuals/known-issues.md)和
-[硬件验收记录](https://github.com/Jittor/jittor/blob/3cf654e15aea6de02e5c9b0b4064e286ea19b24c/agent/manuals/deferred-hardware.md)
-保留在固定提交，不能当作当前 head 已通过；清理目录也不关闭已有缺陷。
-测量实现 `013bc35bdeb3d460c269c85dc9781e841731764e` 的
-[历史视觉记录](https://github.com/Jittor/jittor/blob/eecff5ce5aa0d02aba3a246fcfb5632596732b44/docs/results/2026-11-02-vision-ascend310p-replay.md)
-仅覆盖报告内配置，不外推新整合、NPU BF16、训练或其他设备。
+所有新测量与后续处置写入对应 GitHub issue/PR，不把历史固定提交的旧报告当作当前 head 的验收依据；
+旧问题和待硬件验收索引见主仓根 [AGENTS.md](https://github.com/Jittor/jittor/blob/2.0-refactor/AGENTS.md)。
