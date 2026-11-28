@@ -1,0 +1,179 @@
+{
+  "schema_version": 2,
+  "profiles": {
+    "core": "Jittor core, JIT/build, graph/memory, CUDA Graph/async, external kernels, compat, parity, performance, distributed, and refactoring",
+    "ecosystem": "JittorEcosystem downstream repositories (triage, workflow, bootstrap, parity, compat, performance, isolated gates)",
+    "ascend": "Ascend NPU (ACL/ACLNN/HCCL) backend development plus environment and performance tooling",
+    "all": "All 13 orthogonal Jittor and JittorEcosystem engineering skills"
+  },
+  "skills": [
+    {
+      "name": "jittor-env-and-gates",
+      "category": "environment",
+      "profiles": ["all", "core", "ecosystem", "ascend"],
+      "references": [
+        "references/gate-verification.md",
+        "references/gate-tier-budget.md"
+      ],
+      "replaces": [
+        "isolated-validation",
+        "verifying-a-gate-actually-ran",
+        "gate-tier-budget"
+      ]
+    },
+    {
+      "name": "jittor-ecosystem-workflow",
+      "category": "ecosystem",
+      "profiles": ["all", "core", "ecosystem"],
+      "references": [
+        "references/support-template.md",
+        "references/pr-template.md"
+      ],
+      "replaces": [
+        "downstream-library-adaptation",
+        "cross-repo-ecosystem-collab",
+        "ecosystem-repo-change-workflow"
+      ]
+    },
+    {
+      "name": "jittor-downstream-bootstrap",
+      "category": "ecosystem",
+      "profiles": ["all", "ecosystem"],
+      "references": [
+        "references/repository-layout.md"
+      ],
+      "replaces": [
+        "downstream-repo-bootstrap"
+      ]
+    },
+    {
+      "name": "jittor-core-and-build",
+      "category": "core",
+      "profiles": ["all", "core"],
+      "references": [
+        "references/tiered-jit-nvrtc.md",
+        "references/shared-cache-pch.md",
+        "references/pyjt-bindings.md",
+        "references/compile-failure-attribution.md"
+      ],
+      "replaces": [
+        "jittor-build-change-verification",
+        "jittor-pyjt-bindings",
+        "jit-compile-failure-attribution"
+      ]
+    },
+    {
+      "name": "jittor-graph-and-memory",
+      "category": "core",
+      "profiles": ["all", "core"],
+      "references": [
+        "references/allocator-flag-matrix.md",
+        "references/gil-and-hangs.md",
+        "references/process-global-state.md"
+      ],
+      "replaces": [
+        "core-invariant-property-tests",
+        "jittor-allocator-flag-matrix",
+        "hang-that-holds-the-gil",
+        "process-global-state-and-optin"
+      ]
+    },
+    {
+      "name": "jittor-cuda-graph-and-async",
+      "category": "core",
+      "profiles": ["all", "core"],
+      "references": [],
+      "replaces": [
+        "cuda-graph-and-async-verification"
+      ]
+    },
+    {
+      "name": "jittor-external-kernels",
+      "category": "core",
+      "profiles": ["all", "core"],
+      "references": [],
+      "replaces": [
+        "native-external-kernel-integration"
+      ]
+    },
+    {
+      "name": "jittor-parity-and-semantics",
+      "category": "semantics",
+      "profiles": ["all", "core", "ecosystem"],
+      "references": [
+        "references/optimizer-diffing.md",
+        "references/checkpoint-stride-oracle.md"
+      ],
+      "replaces": [
+        "jittor-op-parity-oracle",
+        "optimizer-semantics-diffing",
+        "torch-checkpoint-stride-oracle"
+      ]
+    },
+    {
+      "name": "jittor-torch-compat",
+      "category": "semantics",
+      "profiles": ["all", "core", "ecosystem"],
+      "references": [],
+      "replaces": [
+        "torch-api-cohort-promotion",
+        "torch-shim-noop-audit"
+      ]
+    },
+    {
+      "name": "jittor-performance-engineering",
+      "category": "performance",
+      "profiles": ["all", "core", "ecosystem", "ascend"],
+      "references": [
+        "references/fair-benchmarking.md",
+        "references/cuda-kernel-proofs.md",
+        "references/roofline-and-cold-profile.md"
+      ],
+      "replaces": [
+        "jittor-performance-profiling",
+        "jittor-single-kernel-cold-profile",
+        "codegen-optimization-in-effect",
+        "cuda-elementwise-bandwidth-roofline",
+        "cuda-reduction-strategy-comparison",
+        "cuda-backend-choice-proof"
+      ]
+    },
+    {
+      "name": "jittor-device-and-distributed",
+      "category": "devices",
+      "profiles": ["all", "core"],
+      "references": [
+        "references/native-fsdp.md",
+        "references/multi-device-and-negative-paths.md"
+      ],
+      "replaces": [
+        "jittor-distributed-verification",
+        "multi-device-verification",
+        "cuda-negative-path-verification"
+      ]
+    },
+    {
+      "name": "jittor-ascend-acl",
+      "category": "devices",
+      "profiles": ["all", "ascend"],
+      "references": [
+        "references/hccl-on-device.md"
+      ],
+      "replaces": [
+        "acl-host-syntax-check",
+        "static-launch-equivalence",
+        "hccl-on-device-verification"
+      ]
+    },
+    {
+      "name": "jittor-refactor-governance",
+      "category": "governance",
+      "profiles": ["all", "core"],
+      "references": [],
+      "replaces": [
+        "codebase-wide-fix-as-rule",
+        "pure-code-motion-refactor"
+      ]
+    }
+  ]
+}
