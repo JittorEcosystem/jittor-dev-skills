@@ -6,10 +6,14 @@ description: 协调 Jittor 主仓与 JittorEcosystem 下游生态仓的跨仓问
 # 主仓与 JittorEcosystem 协同开发与下游改动工作流
 
 ## 何时使用 / 何时不用
-- **使用**：下游库报错需要分流（核心 / `compat/` / 下游仓）、在 `JittorEcosystem/jittor-*` 改代码/取证/更新 `support_matrix` 并提 PR、跨主仓 Fork PR 与下游 `compatibility.json` re-pin 联动。
-- **不用**：从零初始化全新下游仓库（用 [jittor-downstream-bootstrap](../jittor-downstream-bootstrap/SKILL.md)）；纯主仓内部算法优化（优先主仓对应技能）。
+- **使用**：已有生态仓的下游库报错分流（核心 / `compat/` / 下游仓）、在 `JittorEcosystem/jittor-*` 改代码/取证/更新 `support_matrix` 并提 PR、跨主仓 Fork PR 与下游 `compatibility.json` re-pin 联动。
+- **不用**：来了一个全新的第三方库、需要新建或初始化 `JittorEcosystem/jittor-<slug>` 仓（先执行 [jittor-downstream-bootstrap](../jittor-downstream-bootstrap/SKILL.md) 完成建仓、打包契约、版本锁与首版骨架，涉及主仓缺口时再回到本技能走 Fork PR 与 re-pin 闭环）；纯主仓内部算法优化（优先主仓对应技能）。
 
 **规则优先级**：目标仓 `AGENTS.md` > 目标仓 `docs/` 与 `support/README.md` > 本技能。工具参数以各仓脚本 `--help` 为准。
+
+### 何时需要新建 `jittor-<slug>` 仓（入口判据）
+- 主仓不保留 `adapters/`，也不在主仓维护逐库版本锁与支持矩阵。只要新下游库需要对外提供**固定版本锁、官方测试快照、双语支持/验证矩阵、独立 `pip` 集成包或私有 adapter 入口**，无论首版是否需要私有 patch，都应按 [jittor-downstream-bootstrap](../jittor-downstream-bootstrap/SKILL.md) 新建 `JittorEcosystem/jittor-<slug>`。
+- 若只是在主仓做一次性的通用 `compat/` 算子对齐且不纳入生态独立发布，直接在主仓补通用回归测试即可，不新建生态仓。
 
 ## 1. 三仓边界与问题分流（三行判据）
 

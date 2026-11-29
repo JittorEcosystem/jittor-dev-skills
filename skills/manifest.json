@@ -38,9 +38,10 @@
     {
       "name": "jittor-downstream-bootstrap",
       "category": "ecosystem",
-      "profiles": ["all", "ecosystem"],
+      "profiles": ["all", "core", "ecosystem"],
       "references": [
-        "references/repository-layout.md"
+        "references/repository-layout.md",
+        "references/readme-template.md"
       ],
       "replaces": [
         "downstream-repo-bootstrap"
